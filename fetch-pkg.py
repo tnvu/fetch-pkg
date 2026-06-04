@@ -90,7 +90,7 @@ def main(argv):
 
         success = True
         for p in pkg_pieces:
-            p['fname'] = os.path.basename(p['url'])
+            p['fname'] = os.path.basename(p['url']) + "_" + str(p['fileOffset'])
             if not get_package_piece(p['url'], p['fileSize'], p['hashValue'].lower(), p['fname']):
                 success = False
         if not success:
